@@ -189,7 +189,8 @@ def vehicle(physics,mounts,names,rotor_list):
         joint=sub(model,'joint',name=label+'_mount',type='fixed');sub(joint,'parent','base_link');sub(joint,'child',instance+'::'+link_name)
     odom=sub(model,'plugin',filename='gz-sim-odometry-publisher-system',name='gz::sim::systems::OdometryPublisher')
     for tag,value in dict(odom_frame=NAME+'/odom',robot_base_frame=NAME+'/base_link',dimensions=3,
-                          odom_publish_frequency=50,odom_topic='/'+NAME+'/ground_truth/odometry',tf_topic='/'+NAME+'/ground_truth/tf').items():sub(odom,tag,value)
+                          odom_publish_frequency=50,odom_topic='/'+NAME+'/ground_truth/odometry',
+                           odom_covariance_topic='/'+NAME+'/ground_truth/odometry_with_covariance',tf_topic='/'+NAME+'/ground_truth/tf').items():sub(odom,tag,value)
     xml_write(root,MODEL/'model.sdf');model_config(NAME,'Firefighter P3: decimated FLU CAD body, 8 reused VMGs, Livox Avia, H-Flow, rangefinder, N6, Foxeer and Blackfly. Provisional physics.')
     write_json(CONFIG/'derived_physics.json',summary)
     return summary

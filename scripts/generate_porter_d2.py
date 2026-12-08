@@ -218,7 +218,7 @@ def generate_vehicle(physics, mounts, rotors, summary):
         sub(joint, 'child', link_name)
     plugin = sub(model, 'plugin', name='gz::sim::systems::OdometryPublisher', filename='gz-sim-odometry-publisher-system')
     for tag,value in dict(odom_frame='porter_D2/odom', robot_base_frame='porter_D2/base_link', dimensions=3,
-                          odom_publish_frequency=50,odom_topic='/porter_D2/ground_truth/odometry',tf_topic='/porter_D2/ground_truth/tf').items():
+                          odom_publish_frequency=50,odom_topic='/porter_D2/ground_truth/odometry',odom_covariance_topic='/porter_D2/ground_truth/odometry_with_covariance',tf_topic='/porter_D2/ground_truth/tf').items():
         sub(plugin, tag, value)
     xml_write(root, MODEL / 'model.sdf')
     model_config('porter_D2', 'Porter D2: decimated CAD assembly, X8 VMGs, H-Flow, 200 m rangefinder, N6, MV-CA050 and reused Livox Avia. v35 mass properties.')

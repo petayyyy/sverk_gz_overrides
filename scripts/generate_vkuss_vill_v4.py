@@ -216,7 +216,8 @@ def vehicle(g, physics, mounts, cube, rotor_list):
         joint = sub(model, 'joint', name=label+'_mount', type='fixed'); sub(joint, 'parent', 'base_link'); sub(joint, 'child', inst+'::'+link_name)
     odom = sub(model, 'plugin', filename='gz-sim-odometry-publisher-system', name='gz::sim::systems::OdometryPublisher')
     for tag, value in dict(odom_frame=NAME+'/odom', robot_base_frame=NAME+'/base_link', dimensions=3, odom_publish_frequency=50,
-                           odom_topic='/'+NAME+'/ground_truth/odometry', tf_topic='/'+NAME+'/ground_truth/tf').items():
+                           odom_topic='/'+NAME+'/ground_truth/odometry',
+                           odom_covariance_topic='/'+NAME+'/ground_truth/odometry_with_covariance', tf_topic='/'+NAME+'/ground_truth/tf').items():
         sub(odom, tag, value)
     xml_write(root, MODEL/'model.sdf')
     model_config(NAME, 'vkuss_vill_v4 (П-4): base_link at the Cube FC, 8 coaxial rotors, Livox Avia, MindVision MV-SUA133GC + 6 mm, '

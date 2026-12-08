@@ -858,6 +858,7 @@
       <dimensions>3</dimensions>
       <odom_publish_frequency>50</odom_publish_frequency>
       <odom_topic>/firefighter_P3/ground_truth/odometry</odom_topic>
+      <odom_covariance_topic>/firefighter_P3/ground_truth/odometry_with_covariance</odom_covariance_topic>
       <tf_topic>/firefighter_P3/ground_truth/tf</tf_topic>
     </plugin>
   </model>
